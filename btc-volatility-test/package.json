@@ -1,0 +1,32 @@
+{
+  "name": "btc-volatility-test",
+  "version": "1.0.0",
+  "description": "BTC/USD Volatility Test (API + UI)",
+  "type": "module",
+  "scripts": {
+    "test": "mocha tests/**/*.test.js",
+    "test:cucumber": "cucumber-js --exit --format html:reports/report.html",
+    "clean-report": "rimraf reports && mkdir reports",
+    "test:api": "npm run clean-report && cucumber-js api_solution/features --require api_solution/features/step_definitions --tags @api --format html:reports/api-report.html"
+  },
+  "mocha": {
+    "timeout": 720000,
+    "recursive": true
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^12.1.0",
+    "@cucumber/html-formatter": "^21.13.0",
+    "chai": "^5.2.1",
+    "mocha": "^11.7.1",
+    "rimraf": "^5.0.5",
+    "sinon": "^21.0.0"
+  },
+  "dependencies": {
+    "cheerio": "^1.1.2",
+    "chromedriver": "^138.0.5",
+    "decimal.js": "^10.6.0",
+    "dotenv": "^17.2.1",
+    "node-fetch": "^2.7.0",
+    "selenium-webdriver": "^4.34.0"
+  }
+}
